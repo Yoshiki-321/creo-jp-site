@@ -1,0 +1,177 @@
+@font-face {
+  font-family: "Star.T"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("StarT-Bold-site.woff2") format("woff2");
+}
+:root {
+  --ink: #1F1F1F; --sub: #6B6B6B; --line: #E4E1DB; --bg: #FAF9F7;
+  --body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif;
+  --star: "Star.T", var(--body);
+  /* 文字の大きさは 4 段階だけ */
+  --fs-display: clamp(36px, 5.6vw, 64px);
+  --fs-title: clamp(19px, 1.9vw, 22px);
+  --fs-body: 16px;
+  --fs-small: 13px;
+  --gutter: 40px;
+}
+/* 中国語と韓国語は、その言語の端末の書体で (html の lang で切り替える) */
+:root:lang(zh-Hant) { --body: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Hiragino Sans", system-ui, sans-serif; }
+:root:lang(zh-Hans) { --body: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Hiragino Sans GB", system-ui, sans-serif; }
+:root:lang(ko) { --body: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; }
+:root:lang(ko) body { word-break: keep-all; letter-spacing: 0; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body);
+  font-size: var(--fs-body); line-height: 1.8; letter-spacing: .02em; -webkit-font-smoothing: antialiased; }
+body:lang(en) { letter-spacing: 0; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3, p, ul { margin: 0; }
+p, td, li { text-wrap: pretty; }
+ul { padding: 0; list-style: none; }
+.w { white-space: nowrap; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+.star { font-family: var(--star); font-weight: 700; font-feature-settings: "palt"; letter-spacing: .02em; }
+.meta { font-size: var(--fs-small); line-height: 1.6; color: var(--sub); font-weight: 400; }
+
+/* 上の帯: 左にマークだけ、右に項目と言語 */
+.top { position: sticky; top: 0; z-index: 10; background: rgba(250, 249, 247, .94);
+  backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); }
+.bar { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.home { display: block; line-height: 0; padding: 6px; margin-left: -6px; }
+.mark { width: 28px; height: 28px; }
+.top nav { display: flex; align-items: center; gap: 28px; font-size: var(--fs-small); color: var(--sub); }
+.top nav a { padding: 8px 0; transition: color .15s; }
+.top nav a:hover, .top nav a[aria-current] { color: var(--ink); }
+.top nav .lang { padding-left: 28px; border-left: 1px solid var(--line); color: var(--ink); }
+
+/* 見出し: キャッチコピーと、何の会社かの 1 文。すぐ下にアプリが見える高さ */
+.hero { padding-top: 96px; padding-bottom: 88px; }
+.hero h1 { font-size: var(--fs-display); line-height: 1.2; letter-spacing: .01em; }
+.hero h1 .line, .hero h1 .line > span { display: inline-block; }
+.lead { margin-top: 28px; max-width: 38em; color: var(--sub); }
+
+/* セクション: 細い線の下に、左に見出し、右に中身 */
+.sec { display: grid; grid-template-columns: 168px minmax(0, 1fr); column-gap: 40px;
+  padding-top: 32px; padding-bottom: 96px; scroll-margin-top: 64px; position: relative; }
+.sec::before, .foot::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); border-top: 1px solid var(--line); }
+.sec h2 { font-size: var(--fs-body); line-height: 1.6; }
+
+/* アプリ: 全部同じ型 (アイコン、名前、サブタイトル、説明、対応機種、リンク) */
+.apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.app { display: flex; flex-direction: column; }
+/* パソコンはアイコンの下に名前 (3 列でも名前とサブタイトルが 1 行に収まり、3 本の高さがそろう) */
+.app-head { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.icon { width: 56px; height: 56px; border-radius: 12.5px; flex: none;
+  box-shadow: 0 0 0 .5px rgba(31, 31, 31, .14); background: var(--line); }
+.app h3 { font-size: var(--fs-title); line-height: 1.25; }
+.app-head .meta { margin-top: 4px; }
+.desc { margin-top: 20px; max-width: 30em; }
+.for { margin-top: 12px; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 16px; font-size: var(--fs-small); }
+.links a, .mail a, .foot a, .doc a, .index a { border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: border-color .15s; }
+.links a:hover, .mail a:hover, .foot a:hover, .doc a:hover, .index a:hover { border-color: var(--ink); }
+.arrow { margin-left: 4px; color: var(--sub); font-family: system-ui, sans-serif; }
+
+/* 会社概要 */
+.facts { border-collapse: collapse; width: 100%; max-width: 40em; }
+.facts th, .facts td { text-align: left; vertical-align: top; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.facts tr:first-child th, .facts tr:first-child td { padding-top: 0; }
+.facts th { width: 10em; padding-right: 24px; font-size: var(--fs-small); line-height: 1.8rem; color: var(--sub); font-weight: 400; }
+
+/* お問い合わせ */
+.contact { max-width: 40em; }
+.c-row { display: grid; grid-template-columns: 10em minmax(0, 1fr); gap: 0 24px; padding-bottom: 28px; }
+.c-row + .c-row { padding-top: 28px; border-top: 1px solid var(--line); }
+.c-row h3 { line-height: 1.8rem; }
+.c-row .links { margin-top: 12px; }
+.c-row ul.links { flex-direction: column; align-items: flex-start; gap: 10px; }   /* アプリのサポートは縦に 1 本ずつ (2026-11-21 代表) */
+/* どちらの欄も 説明の文 → 連絡先 の順 */
+.mail { font-size: var(--fs-title); line-height: 1.5; margin-top: 10px; }
+.note { margin-top: 16px; }
+
+/* いちばん下の欄: 2 行を中央にそろえる (2026-11-21 代表の指示)。2 行目は 1 行目より少し小さく (この欄だけ 12px) */
+.foot { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;
+  padding-top: 32px; padding-bottom: 48px; color: var(--sub); font-size: var(--fs-small); position: relative; }
+.foot .font { font-size: 12px; }
+.foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; margin-bottom: 8px; }
+.copy { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; }   /* ヒラギノの © は小さいので、欧文の書体の © にする (2026-11-21 代表) */
+
+/* アプリのページ: 上にアプリの名前とページの切り替え、下に元の文面 */
+.doc-page { padding-top: 40px; padding-bottom: 96px; }
+.app-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px;
+  max-width: 44rem; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.app-id { display: flex; align-items: center; gap: 12px; font-size: var(--fs-title); line-height: 1.2; }
+.app-id .icon { width: 40px; height: 40px; border-radius: 9px; }
+.tabs { display: flex; gap: 24px; font-size: var(--fs-small); color: var(--sub); }
+.tabs a { padding: 6px 0; border-bottom: 1px solid transparent; }
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current] { color: var(--ink); border-color: var(--ink); }
+.doc { max-width: 44rem; padding-top: 40px; overflow-wrap: anywhere; }
+.doc > h1:first-child, .doc > h2:first-child { font-size: var(--fs-title); line-height: 1.4; font-weight: 600; margin: 0 0 8px; }
+.doc h2, .doc h3 { font-size: var(--fs-body); line-height: 1.6; font-weight: 600; margin: 40px 0 8px; }
+.doc h4 { font-size: var(--fs-body); line-height: 1.6; font-weight: 600; margin: 24px 0 4px; }
+.doc p { margin: 0 0 12px; }
+.doc ul { list-style: disc; padding-left: 1.2em; margin: 0 0 12px; }
+.doc ol { padding-left: 1.6em; margin: 0 0 12px; }
+.doc li { margin: 0 0 8px; }
+.doc li::marker { color: var(--sub); }
+.doc .meta, .doc .wr-date, .doc .wr-lead { font-size: var(--fs-small); color: var(--sub); }
+.doc .wr-lead { font-size: var(--fs-body); }
+.doc .wr-more { margin-top: 24px; }
+.doc .btn { font-size: var(--fs-title); }
+.doc details { border-top: 1px solid var(--line); }
+.doc details:last-of-type { border-bottom: 1px solid var(--line); }
+.doc summary { cursor: pointer; padding: 14px 28px 14px 0; position: relative; list-style: none; font-weight: 600; }
+.doc summary::-webkit-details-marker { display: none; }
+.doc summary::after { content: "+"; position: absolute; right: 2px; top: 13px; color: var(--sub); font-weight: 400; }
+.doc details[open] summary::after { content: "−"; }
+.doc details p { color: var(--sub); margin: -4px 0 16px; }
+.doc details + h2 { margin-top: 48px; }
+/* 特商法の表記の表: 左に項目、右に内容 */
+.doc .notice { border-collapse: collapse; width: 100%; margin: 8px 0 0; }
+.doc .notice th, .doc .notice td { text-align: left; vertical-align: top; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.doc .notice tr:first-child th, .doc .notice tr:first-child td { border-top: 1px solid var(--line); }
+.doc .notice th { width: 11em; padding-right: 24px; font-size: var(--fs-small); line-height: 1.8rem; color: var(--sub); font-weight: 400; }
+.doc h2[id] { scroll-margin-top: 80px; }
+.index { max-width: 44rem; padding-top: 24px; }
+.index li { display: grid; grid-template-columns: 8em auto auto auto 1fr; gap: 24px; align-items: baseline;
+  padding: 14px 0; border-bottom: 1px solid var(--line); }
+
+@media (max-width: 1100px) {
+  .apps { grid-template-columns: 1fr 1fr; gap: 40px 48px; }
+}
+@media (max-width: 900px) {
+  .sec { grid-template-columns: 1fr; padding-bottom: 72px; }
+  .sec h2 { margin-bottom: 24px; }
+}
+@media (max-width: 720px) {
+  :root { --gutter: 20px; }
+  .bar { height: 56px; }
+  .top nav { gap: 16px; }
+  .top nav .lang { padding-left: 16px; }
+  .hero { padding-top: 48px; padding-bottom: 48px; }
+  .lead { margin-top: 20px; }
+  .sec { padding-top: 24px; padding-bottom: 56px; scroll-margin-top: 56px; }
+  .sec h2 { margin-bottom: 20px; }
+  .apps { grid-template-columns: 1fr; gap: 0; }
+  .app-head { flex-direction: row; align-items: center; }
+  .app + .app { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--line); }
+  .desc { margin-top: 16px; }
+  .facts th { width: 6.5em; padding-right: 16px; }
+  .c-row { grid-template-columns: 1fr; }
+  .c-row h3 { margin-bottom: 4px; }
+  .doc-page { padding-top: 24px; padding-bottom: 64px; }
+  .doc { padding-top: 28px; }
+  .doc h2, .doc h3 { margin-top: 32px; }
+  .index li { grid-template-columns: 1fr auto auto auto; gap: 16px; }
+  .doc .notice th, .doc .notice td { display: block; width: auto; padding-right: 0; }
+  .doc .notice th { padding-bottom: 0; border-bottom: 0; }
+  .doc .notice td { padding-top: 2px; }
+  .doc .notice tr:first-child td { border-top: 0; }
+}
+@media (max-width: 360px) {
+  .top nav a[href="#company"] { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
