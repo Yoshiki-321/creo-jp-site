@@ -33,7 +33,8 @@ body:lang(en) { letter-spacing: 0; }
 a { color: inherit; text-decoration: none; }
 a:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
 h1, h2, h3, p, ul { margin: 0; }
-p, td, li { text-wrap: pretty; }
+/* 2026-12-13 最終確認 (代表の決定): pretty は英語だけ。日本語の文は行の端まで使う (WebKit で右に空きを残して語の途中で折れたため) */
+:is(p, td, li, th):lang(en) { text-wrap: pretty; }   /* th は特商法の英語の項目 (一次確認) */
 ul { padding: 0; list-style: none; }
 .w { white-space: nowrap; }
 /* 短いページでも、下の欄が画面の下に付くように */
@@ -107,10 +108,10 @@ main { flex: 1 0 auto; }
 .doc .doc-note { display: block; font-size: var(--fs-small); line-height: 1.7; color: var(--sub); }
 .doc li .doc-note { margin-top: 4px; }
 .doc p.doc-note { margin-top: -4px; }   /* 注記のあとの本文も段を空ける (一次確認の指摘 6) */
-/* 表の項目の列: 語の途中で折らず、狭くしすぎない (指摘 5) */
-.doc .notice th { min-width: 9.5em; word-break: keep-all; overflow-wrap: normal; }
-/* Chromium は日本語を文節で折れる (見出しと表の段の最後の 1〜2 字を防ぐ。WebKit は対応していないが害はない。指摘 4・9) */
-.doc h1, .doc h2, .doc h3, .doc h4, .cell-line, .cell-note { word-break: auto-phrase; }
+/* 表の項目の列: 3 つの表で幅をそろえる (table-layout: fixed、12em)。長い項目は文節 (台本の .w と <wbr>) で 2 行に折れてよい (2026-12-13 最終確認) */
+.doc .notice th { overflow-wrap: normal; }
+/* Chromium は日本語の見出しを文節で折れる (台本の .w と <wbr> の補い)。本文と表の段は行の端まで使う (2026-12-13 最終確認で .cell-line から外した) */
+.doc h1, .doc h2, .doc h3, .doc h4 { word-break: auto-phrase; }
 .facts-note, .cell-note { display: block; margin-top: 6px; font-size: var(--fs-small); line-height: 1.7; color: var(--sub); }
 .facts th { width: 13em; background: var(--tint); font-size: var(--fs-small); line-height: 1.8rem; color: var(--sub); font-weight: 600; }
 
@@ -131,6 +132,7 @@ main { flex: 1 0 auto; }
 .foot-in { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
   padding-top: 48px; padding-bottom: 48px; font-size: var(--fs-small); }
 .foot .font { font-size: 12px; }
+.foot .font + .font { margin-top: 24px; }   /* 404 の日英 2 行: 押せる範囲 (上下 14px) が重ならないように */
 .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; margin-bottom: 12px; }
 /* 下の欄のリンクは、2 行に折れても行ごとに下線が付くよう text-decoration で引く */
 .foot a { color: rgba(255, 255, 255, .9); border-bottom: 0; padding: 2px 0;
@@ -195,10 +197,10 @@ main { flex: 1 0 auto; }
 .doc h2 + h3.faq-group { margin-top: 12px; }
 .doc details:has(+ h3.faq-group) { border-bottom: 1px solid var(--line); }
 /* 特商法の表記の表: 角の丸い枠。左に項目 (薄い色)、右に内容 */
-.doc .notice { border-collapse: separate; border-spacing: 0; width: 100%; margin: 12px 0 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.doc .notice { table-layout: fixed; border-collapse: separate; border-spacing: 0; width: 100%; margin: 12px 0 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
 .doc .notice th, .doc .notice td { text-align: left; vertical-align: top; padding: 14px 18px; }
 .doc .notice tr + tr th, .doc .notice tr + tr td { border-top: 1px solid var(--line); }
-.doc .notice th { width: 11em; background: var(--tint); border-right: 1px solid var(--line);
+.doc .notice th { width: 12em; background: var(--tint); border-right: 1px solid var(--line);
   font-size: var(--fs-small); line-height: 1.8rem; color: var(--sub); font-weight: 600; }
 .doc h2[id] { scroll-margin-top: 80px; }
 /* アプリごとの表の見出し: 赤い四角の代わりにアプリのアイコン */
@@ -216,8 +218,9 @@ main { flex: 1 0 auto; }
 .index li + li { border-top: 1px solid var(--line); }
 
 /* 2026-12-12 見やすさの直し (代表「直して欲しい」)
-   - 見出しの最後の 1〜2 字だけが次の行に落ちないようにする (balance は行をならすぶん、語の途中で切れやすいので pretty) */
-.doc h1, .doc h2, .doc h3, .doc h4, .doc summary, .sec h2, .app h3, .c-row h3 { text-wrap: pretty; }
+   - 見出しの最後の 1〜2 字だけが次の行に落ちないようにする (balance は行をならすぶん、語の途中で切れやすいので pretty)
+   - 2026-12-13 最終確認で、pretty は英語だけにした (日本語は WebKit で語の途中で折れた。日本語の見出しは phrases の文節) */
+:is(.doc h1, .doc h2, .doc h3, .doc h4, .doc summary, .sec h2, .app h3, .c-row h3):lang(en) { text-wrap: pretty; }   /* 2026-12-13 最終確認: 英語だけ。日本語は文節 (phrases) */
 /* - 日本語の「」のない操作の手順は、語の途中で改行しない (keep_words が付ける。収まらないときだけ途中で折る) */
 .nw { word-break: keep-all; overflow-wrap: anywhere; }
 .path { font-weight: 600; }
@@ -230,6 +233,30 @@ main { flex: 1 0 auto; }
 .foot-links a::after { inset: -2px -4px; }   /* 下の欄は行の間が狭いので、上下は 2px だけ広げて隣と重ならないようにする */
 /* 12-13: 札とボタンになったリンクは、それ自体が 32px 以上あるので広げない (隣と重ならないように) */
 .links a::after, .mail a::after, .tabs a::after, .langs a::after { inset: 0; }
+/* 2026-12-13 最終確認: 押せる所はどれも高さ 44px 以上 (見た目は変えず ::after で広げる。隣と重ならない幅だけ) */
+.home { padding: 8px; margin-left: -8px; }                   /* 28px のマーク + 上下左右 8px = 44px (マークの位置は前と同じ) */
+.top nav a { position: relative; }
+.top nav a::after { content: ""; position: absolute; inset: -3px 0; }         /* トップの項目 39px → 45px (左右は広げない。375px でマークと近い) */
+.top nav .lang::after { inset: -6px 0; }                                         /* 言語の札 33〜35px → 45px 以上 */
+.top nav.langs a::after { inset: -7px 0; }                                       /* 文書のページの言語の切り替え 31px → 45px */
+.tabs a::after { inset: -6px 0; }                                                /* アプリのタブ 35px → 47px (380px 以下は 34px → 46px) */
+.links a::after { inset: -4px 0; }                                               /* 札 36px → 44px (間は 10px) */
+.foot-links { row-gap: 20px; }                                                   /* 下の欄のリンク: 先に行の間を広げる (12px → 20px) */
+.foot-links a::after { inset: -9px -4px; }                                       /* 27px → 45px */
+.foot .font a::after { inset: -14px -4px; }                                      /* 18px → 46px (上は押せない © の行) */
+a.app-id { position: relative; }
+a.app-id::after { content: ""; position: absolute; inset: -4px -4px; }           /* 文書のページのアプリの名前 (入口へ) 40px → 48px */
+.index a::after { inset: -7px -4px; }                                            /* 入口のリンク 32px → 46px */
+.doc a.solo::after, .doc .btn::after { inset: -13px -4px; }                      /* 表の中のメール、サポートのメールのボタン 19〜25px → 45px 以上 */
+/* アプリのタブは 1 行のまま (2026-12-13 最終確認。320px で 2 行に崩れた)。380px 以下は文字 12px、左右 8px (下の @media) */
+.tabs { flex-wrap: nowrap; white-space: nowrap; }
+/* 404 のページ (日本語と英語を並べる) */
+.doc .nf h1, .doc .nf h2 { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.4; font-weight: 700; margin: 0; }
+.nf .links { margin-top: 20px; }
+.nf + .nf { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--line); }
+/* 特商法の頭の、アプリの表へ飛ぶ札 */
+.doc .jump { margin: 4px 0 28px; }
+.doc .links a { padding-bottom: 0; }   /* 札は上下の余白を同じに (.doc a の下線の余白を打ち消す) */
 
 @media (max-width: 900px) {
   .contact { grid-template-columns: 1fr; }
@@ -273,6 +300,11 @@ main { flex: 1 0 auto; }
 }
 @media (max-width: 360px) {
   .top nav a[href="#company"] { display: none; }
+}
+/* アプリのタブ: 日本語は 13px のままだと 374px より狭い幅で親からはみ出すので、380px 以下で文字 12px、左右 8px (2026-12-13 最終確認。依頼は 360px 以下、測って広げた) */
+@media (max-width: 380px) {
+  .tabs { font-size: 12px; gap: 0; padding-left: 2px; padding-right: 2px; }   /* 一次確認: 320px の余裕 0.2px → 間と端を詰めて約 6px */
+  .tabs a { padding-left: 8px; padding-right: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
