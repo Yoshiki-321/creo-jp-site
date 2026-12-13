@@ -191,6 +191,9 @@ main { flex: 1 0 auto; }
 .doc details[open] summary::after { content: "−"; }
 .doc details p { color: var(--sub); margin: -4px 0 16px; }
 .doc details + h2 { margin-top: 48px; }
+.doc h3.faq-group { font-size: var(--fs-small); color: var(--sub); font-weight: 600; margin: 32px 0 6px; }   /* よくある質問の種類 (2026-12-13 夜) */
+.doc h2 + h3.faq-group { margin-top: 12px; }
+.doc details:has(+ h3.faq-group) { border-bottom: 1px solid var(--line); }
 /* 特商法の表記の表: 角の丸い枠。左に項目 (薄い色)、右に内容 */
 .doc .notice { border-collapse: separate; border-spacing: 0; width: 100%; margin: 12px 0 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
 .doc .notice th, .doc .notice td { text-align: left; vertical-align: top; padding: 14px 18px; }
