@@ -2,12 +2,19 @@
   font-family: "Star.T"; font-weight: 700; font-style: normal; font-display: swap;
   src: url("StarT-Bold-site.woff2") format("woff2");
 }
+/* 2026-12-13 デザインの洗練 (代表「Creo Japan らしさを持ちつつ、わかりやすく見やすく」)
+   - 生成りの地に白いカード。見出しは Star.T の英字と、ロゴと同じ赤い四角。下の欄は墨の帯
+   - 文字は一字も変えない (足したのは「ページの先頭へ」の読み上げだけ) */
 :root {
-  --ink: #1F1F1F; --sub: #6B6B6B; --line: #E4E1DB; --bg: #FAF9F7;
+  --ink: #1F1F1F; --sub: #6B6B6B; --line: #E4E1DB; --bg: #FAF9F7; --red: #BC002D;
+  --card: #FFFFFF; --tint: #F5F3EF;
+  --shadow: 0 1px 2px rgba(31, 31, 31, .04), 0 12px 32px -16px rgba(31, 31, 31, .12);
+  --radius: 20px;
   --body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif;
   --star: "Star.T", var(--body);
-  /* 文字の大きさは 4 段階だけ */
+  /* 文字の大きさは 5 段階だけ (欄の大きな見出しを 12-13 に足した) */
   --fs-display: clamp(36px, 5.6vw, 64px);
+  --fs-section: clamp(30px, 3.6vw, 40px);
   --fs-title: clamp(19px, 1.9vw, 22px);
   --fs-body: 16px;
   --fs-small: 13px;
@@ -29,89 +36,139 @@ h1, h2, h3, p, ul { margin: 0; }
 p, td, li { text-wrap: pretty; }
 ul { padding: 0; list-style: none; }
 .w { white-space: nowrap; }
-.wrap { max-width: 1200px; margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+/* 短いページでも、下の欄が画面の下に付くように */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1 0 auto; }
+.wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
 .star { font-family: var(--star); font-weight: 700; font-feature-settings: "palt"; letter-spacing: .02em; }
 .meta { font-size: var(--fs-small); line-height: 1.6; color: var(--sub); font-weight: 400; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 
 /* 上の帯: 左にマークだけ、右に項目と言語 */
 .top { position: sticky; top: 0; z-index: 10; background: rgba(250, 249, 247, .94);
-  backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); }
+  backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid rgba(228, 225, 219, .8); }
 .bar { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .home { display: block; line-height: 0; padding: 6px; margin-left: -6px; }
 .mark { width: 28px; height: 28px; }
 .top nav { display: flex; align-items: center; gap: 28px; font-size: var(--fs-small); color: var(--sub); }
-.top nav a { padding: 8px 0; transition: color .15s; }
+.top nav a { padding: 8px 0; transition: color .15s, background .15s; }
 .top nav a:hover, .top nav a[aria-current] { color: var(--ink); }
-.top nav .lang { padding-left: 28px; border-left: 1px solid var(--line); color: var(--ink); }
+/* 言語の切り替え: トップは白い丸の札、文書のページは丸い切り替え */
+.top nav .lang { padding: 5px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); }
+.top nav .lang:hover { border-color: var(--ink); }
+.top nav.langs { gap: 2px; padding: 3px; border-radius: 999px; background: rgba(31, 31, 31, .05); }
+.top nav.langs:empty { display: none; }
+.top nav.langs a { padding: 4px 12px; border-radius: 999px; }
+.top nav.langs a[aria-current] { background: var(--card); box-shadow: 0 1px 2px rgba(31, 31, 31, .1); }
 
 /* 見出し: キャッチコピーと、何の会社かの 1 文。すぐ下にアプリが見える高さ */
-.hero { padding-top: 96px; padding-bottom: 88px; }
+.hero { padding-top: 112px; padding-bottom: 104px; }
 .hero h1 { font-size: var(--fs-display); line-height: 1.2; letter-spacing: .01em; }
 .hero h1 .line, .hero h1 .line > span { display: inline-block; }
 .lead { margin-top: 28px; max-width: 38em; color: var(--sub); }
 
-/* セクション: 細い線の下に、左に見出し、右に中身 */
-.sec { display: grid; grid-template-columns: 168px minmax(0, 1fr); column-gap: 40px;
-  padding-top: 32px; padding-bottom: 96px; scroll-margin-top: 64px; position: relative; }
-.sec::before, .foot::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); border-top: 1px solid var(--line); }
-.sec h2 { font-size: var(--fs-body); line-height: 1.6; }
+/* 欄: 上に見出し (大きな英字と赤い四角、日本語のページは下に日本語)、下に中身 */
+.sec { padding-top: 16px; padding-bottom: 112px; scroll-margin-top: 64px; }
+.sec-title { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 36px; }
+.sec-title .big { position: relative; padding-right: .36em; font-size: var(--fs-section); line-height: 1.1; letter-spacing: .01em; }
+.sec-title .big::after { content: ""; position: absolute; right: 0; top: .06em; width: .2em; height: .2em; background: var(--red); }
+.sec-title .big:lang(ja) { font-size: clamp(26px, 3vw, 32px); letter-spacing: .04em; }   /* 日本語は英字より詰まって大きく見えるので一回り小さく */
 
-/* アプリ: 全部同じ型 (アイコン、名前、サブタイトル、説明、対応機種、リンク) */
-.apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
-.app { display: flex; flex-direction: column; }
-/* パソコンはアイコンの下に名前 (3 列でも名前とサブタイトルが 1 行に収まり、3 本の高さがそろう) */
-.app-head { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+/* アプリ: 全部同じ型のカード (アイコン、名前、サブタイトル、説明、対応機種、リンク)。リンクはカードの下端にそろえる */
+.apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px; }
+.app { display: flex; flex-direction: column; padding: 32px; }
+.app-head { display: flex; align-items: center; gap: 16px; }
 .icon { width: 56px; height: 56px; border-radius: 12.5px; flex: none;
   box-shadow: 0 0 0 .5px rgba(31, 31, 31, .14); background: var(--line); }
 .app h3 { font-size: var(--fs-title); line-height: 1.25; }
 .app-head .meta { margin-top: 4px; }
-.desc { margin-top: 20px; max-width: 30em; }
+.desc { margin-top: 24px; max-width: 30em; }
 .for { margin-top: 12px; }
-.links { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 16px; font-size: var(--fs-small); }
-.links a, .mail a, .foot a, .doc a, .index a { border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: border-color .15s; }
-.links a:hover, .mail a:hover, .foot a:hover, .doc a:hover, .index a:hover { border-color: var(--ink); }
+.app .links { margin-top: auto; padding-top: 24px; }
+/* リンクの札: 丸い枠 (高さ 36px)。文の中のリンクは下線のまま */
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; font-size: var(--fs-small); }
+.links a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; line-height: 1.4;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--bg); transition: border-color .15s, background .15s; }
+.links a:hover { border-color: var(--ink); background: var(--card); }
+.foot a, .doc a, .index a { border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: border-color .15s; }
+.doc a:hover, .index a:hover { border-color: var(--ink); }
 .arrow { margin-left: 4px; color: var(--sub); font-family: system-ui, sans-serif; }
 
-/* 会社概要 */
-.facts { border-collapse: collapse; width: 100%; max-width: 40em; }
-.facts th, .facts td { text-align: left; vertical-align: top; padding: 14px 0; border-bottom: 1px solid var(--line); }
-.facts tr:first-child th, .facts tr:first-child td { padding-top: 0; }
-.facts th { width: 10em; padding-right: 24px; font-size: var(--fs-small); line-height: 1.8rem; color: var(--sub); font-weight: 400; }
+/* 会社概要: カードの中の表。項目の列は薄い色 */
+.facts-card { overflow: hidden; }
+.facts { border-collapse: collapse; width: 100%; }
+.facts th, .facts td { text-align: left; vertical-align: top; padding: 18px 28px; }
+.facts tr + tr th, .facts tr + tr td { border-top: 1px solid var(--line); }
+.cell-line { display: block; }
+.cell-line + .cell-line, .cell-note + .cell-line { margin-top: 8px; }
+.cell-line + .cell-line.cont { margin-top: 2px; padding-left: 1em; }   /* 〔続〕: 前の段の続き */
+/* 文書の注記 (〔注〕。会社のポリシーなど): 小さな灰色 */
+.doc .doc-note { display: block; font-size: var(--fs-small); line-height: 1.7; color: var(--sub); }
+.doc li .doc-note { margin-top: 4px; }
+.doc p.doc-note { margin-top: -4px; }   /* 注記のあとの本文も段を空ける (一次確認の指摘 6) */
+/* 表の項目の列: 語の途中で折らず、狭くしすぎない (指摘 5) */
+.doc .notice th { min-width: 9.5em; word-break: keep-all; overflow-wrap: normal; }
+/* Chromium は日本語を文節で折れる (見出しと表の段の最後の 1〜2 字を防ぐ。WebKit は対応していないが害はない。指摘 4・9) */
+.doc h1, .doc h2, .doc h3, .doc h4, .cell-line, .cell-note { word-break: auto-phrase; }
+.facts-note, .cell-note { display: block; margin-top: 6px; font-size: var(--fs-small); line-height: 1.7; color: var(--sub); }
+.facts th { width: 13em; background: var(--tint); font-size: var(--fs-small); line-height: 1.8rem; color: var(--sub); font-weight: 600; }
 
-/* お問い合わせ */
-.contact { max-width: 40em; }
-.c-row { display: grid; grid-template-columns: 10em minmax(0, 1fr); gap: 0 24px; padding-bottom: 28px; }
-.c-row + .c-row { padding-top: 28px; border-top: 1px solid var(--line); }
-.c-row h3 { line-height: 1.8rem; }
-.c-row .links { margin-top: 12px; }
-.c-row ul.links { flex-direction: column; align-items: flex-start; gap: 10px; }   /* アプリのサポートは縦に 1 本ずつ (2026-11-21 代表) */
-/* どちらの欄も 説明の文 → 連絡先 の順 */
-.mail { font-size: var(--fs-title); line-height: 1.5; margin-top: 10px; }
+/* お問い合わせ: 2 枚のカード。どちらも 説明の文 → 連絡先 の順 */
+.contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.c-row { display: flex; flex-direction: column; padding: 32px; }
+.c-row h3 { margin-bottom: 12px; font-weight: 600; letter-spacing: .04em; }
+.c-row .links { margin-top: 16px; }
+.c-row ul.links { flex-direction: column; align-items: flex-start; margin-top: 20px; }   /* アプリのサポートは縦に 1 本ずつ (2026-11-21 代表) */
+.mail { margin-top: 20px; }
+.mail a { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px;
+  background: var(--ink); color: #fff; font-size: 17px; line-height: 1.3; letter-spacing: .01em; transition: background .15s; }
+.mail a:hover { background: #000; }
 .note { margin-top: 16px; }
 
-/* いちばん下の欄: 2 行を中央にそろえる (2026-11-21 代表の指示)。2 行目は 1 行目より少し小さく (この欄だけ 12px) */
-.foot { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;
-  padding-top: 32px; padding-bottom: 48px; color: var(--sub); font-size: var(--fs-small); position: relative; }
+/* いちばん下の欄: 墨の帯。2 行を中央にそろえる (2026-11-21 代表の指示)。2 行目は 1 行目より少し小さく (この欄だけ 12px) */
+.foot { background: var(--ink); color: rgba(255, 255, 255, .6); }
+.foot-in { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
+  padding-top: 48px; padding-bottom: 48px; font-size: var(--fs-small); }
 .foot .font { font-size: 12px; }
-.foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; margin-bottom: 8px; }
+.foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; margin-bottom: 12px; }
+/* 下の欄のリンクは、2 行に折れても行ごとに下線が付くよう text-decoration で引く */
+.foot a { color: rgba(255, 255, 255, .9); border-bottom: 0; padding: 2px 0;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: rgba(255, 255, 255, .3); }
+.foot a:hover { color: #fff; text-decoration-color: #fff; }
+.foot a:focus-visible { outline-color: #fff; }
 .copy { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; }   /* ヒラギノの © は小さいので、欧文の書体の © にする (2026-11-21 代表) */
 
-/* アプリのページ: 上にアプリの名前とページの切り替え、下に元の文面 */
-.doc-page { padding-top: 40px; padding-bottom: 96px; }
-.app-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px;
-  max-width: 44rem; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+/* 右下の「ページの先頭へ」(少し下に進んだら出る。site.js) */
+.to-top { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 20; width: 48px; height: 48px;
+  display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: #fff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .28), 0 8px 24px rgba(31, 31, 31, .24);
+  opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .2s, visibility .2s; }
+.to-top.show { opacity: 1; visibility: visible; transform: none; }
+.to-top svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.to-top:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 50%; }
+
+/* 文書のページ: 上にアプリの名前とページの切り替え、下に白い紙 (元の文面) */
+.doc-page { max-width: calc(48rem + 2 * var(--gutter)); padding-top: 40px; padding-bottom: 112px; }
+.app-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-bottom: 24px; }
 .app-id { display: flex; align-items: center; gap: 12px; font-size: var(--fs-title); line-height: 1.2; }
 .app-id .icon { width: 40px; height: 40px; border-radius: 9px; }
-.tabs { display: flex; gap: 24px; font-size: var(--fs-small); color: var(--sub); }
-.tabs a { padding: 6px 0; border-bottom: 1px solid transparent; }
+.tabs { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(31, 31, 31, .05); font-size: var(--fs-small); color: var(--sub); }
+.tabs a { padding: 6px 14px; border-radius: 999px; transition: color .15s, background .15s; }
 .tabs a:hover { color: var(--ink); }
-.tabs a[aria-current] { color: var(--ink); border-color: var(--ink); }
-.doc { max-width: 44rem; padding-top: 40px; overflow-wrap: anywhere; }
-.doc > h1:first-child, .doc > h2:first-child { font-size: var(--fs-title); line-height: 1.4; font-weight: 600; margin: 0 0 8px; }
-.doc h2, .doc h3 { font-size: var(--fs-body); line-height: 1.6; font-weight: 600; margin: 40px 0 8px; }
+.tabs a[aria-current] { color: var(--ink); background: var(--card); box-shadow: 0 1px 2px rgba(31, 31, 31, .1); }
+.doc { padding: 48px 56px; overflow-wrap: anywhere; background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow); }
+.doc > h1:first-child, .doc > h2:first-child { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.4; font-weight: 700; margin: 0 0 12px; }
+.doc h2, .doc h3 { font-size: var(--fs-body); line-height: 1.6; font-weight: 700; margin: 44px 0 10px; }
+/* 題の次の段の見出しに、ロゴと同じ赤い四角 (題が h1 の文面は h2、題が h2 の文面 (Wing Record) は h3) */
+.doc > h1:first-child ~ h2, .doc > h2:first-child ~ h3 { position: relative; padding-left: 16px; font-size: 17px; }
+.doc > h1:first-child ~ h2::before, .doc > h2:first-child ~ h3::before { content: ""; position: absolute; left: 0; top: calc(.8em - 3px); width: 6px; height: 6px; background: var(--red); }
 .doc h4 { font-size: var(--fs-body); line-height: 1.6; font-weight: 600; margin: 24px 0 4px; }
 .doc p { margin: 0 0 12px; }
-.doc ul { list-style: disc; padding-left: 1.2em; margin: 0 0 12px; }
+.doc ul { list-style: none; padding-left: 1.2em; margin: 0 0 12px; }
+.doc ul > li { position: relative; }
+.doc ul > li::before { content: ""; position: absolute; left: -1em; top: calc(.9em - 2.5px); width: 5px; height: 5px; background: var(--sub); }
 .doc ol { padding-left: 1.6em; margin: 0 0 12px; }
 .doc li { margin: 0 0 8px; }
 .doc li::marker { color: var(--sub); }
@@ -127,51 +184,87 @@ ul { padding: 0; list-style: none; }
 .doc details[open] summary::after { content: "−"; }
 .doc details p { color: var(--sub); margin: -4px 0 16px; }
 .doc details + h2 { margin-top: 48px; }
-/* 特商法の表記の表: 左に項目、右に内容 */
-.doc .notice { border-collapse: collapse; width: 100%; margin: 8px 0 0; }
-.doc .notice th, .doc .notice td { text-align: left; vertical-align: top; padding: 14px 0; border-bottom: 1px solid var(--line); }
-.doc .notice tr:first-child th, .doc .notice tr:first-child td { border-top: 1px solid var(--line); }
-.doc .notice th { width: 11em; padding-right: 24px; font-size: var(--fs-small); line-height: 1.8rem; color: var(--sub); font-weight: 400; }
+/* 特商法の表記の表: 角の丸い枠。左に項目 (薄い色)、右に内容 */
+.doc .notice { border-collapse: separate; border-spacing: 0; width: 100%; margin: 12px 0 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.doc .notice th, .doc .notice td { text-align: left; vertical-align: top; padding: 14px 18px; }
+.doc .notice tr + tr th, .doc .notice tr + tr td { border-top: 1px solid var(--line); }
+.doc .notice th { width: 11em; background: var(--tint); border-right: 1px solid var(--line);
+  font-size: var(--fs-small); line-height: 1.8rem; color: var(--sub); font-weight: 600; }
 .doc h2[id] { scroll-margin-top: 80px; }
-.index { max-width: 44rem; padding-top: 24px; }
+/* アプリごとの表の見出し: 赤い四角の代わりにアプリのアイコン */
+/* 小さなアイコン (トップのサポートの札、会社のポリシーの窓口の行) */
+.icon-i { width: 20px; height: 20px; border-radius: 4.5px; flex: none; vertical-align: -4px; margin-right: 8px;
+  box-shadow: 0 0 0 .5px rgba(31, 31, 31, .14); }
+.links a .icon-i { margin-left: -6px; }
+.icon-i[src$="favicon.svg"] { box-shadow: none; }   /* 会社のマークには縁取りを足さない (ロゴの使い方 10 章。二次確認の指摘 9) */
+.doc > h1:first-child ~ h2.app-h { display: flex; align-items: center; gap: 12px; padding-left: 0; font-size: var(--fs-title); margin-top: 56px; }
+.doc > h1:first-child ~ h2.app-h::before { content: none; }
+.doc h2.app-h .icon { width: 32px; height: 32px; border-radius: 7.5px; }
+.index { padding: 8px 32px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 .index li { display: grid; grid-template-columns: 8em auto auto auto 1fr; gap: 24px; align-items: baseline;
-  padding: 14px 0; border-bottom: 1px solid var(--line); }
+  padding: 16px 0; }
+.index li + li { border-top: 1px solid var(--line); }
 
-@media (max-width: 1100px) {
-  .apps { grid-template-columns: 1fr 1fr; gap: 40px 48px; }
-}
+/* 2026-12-12 見やすさの直し (代表「直して欲しい」)
+   - 見出しの最後の 1〜2 字だけが次の行に落ちないようにする (balance は行をならすぶん、語の途中で切れやすいので pretty) */
+.doc h1, .doc h2, .doc h3, .doc h4, .doc summary, .sec h2, .app h3, .c-row h3 { text-wrap: pretty; }
+/* - 日本語の「」のない操作の手順は、語の途中で改行しない (keep_words が付ける。収まらないときだけ途中で折る) */
+.nw { word-break: keep-all; overflow-wrap: anywhere; }
+.path { font-weight: 600; }
+/* - 12-13: 社名の括弧書き・住所の塊・メールアドレスは、途中で改行しない (keep_units が付ける) */
+.nb { white-space: nowrap; }
+/* - 単独のリンクは、見た目を変えずに押せる範囲を上下に広げる (高さ 28px 以上) */
+.links a, .foot-links a, .foot .font a, .mail a, .tabs a, .langs a, .index a, .doc a.solo, .doc .btn { position: relative; }
+.links a::after, .foot-links a::after, .foot .font a::after, .mail a::after, .tabs a::after, .langs a::after, .index a::after, .doc a.solo::after, .doc .btn::after {
+  content: ""; position: absolute; inset: -6px -4px; }
+.foot-links a::after { inset: -2px -4px; }   /* 下の欄は行の間が狭いので、上下は 2px だけ広げて隣と重ならないようにする */
+/* 12-13: 札とボタンになったリンクは、それ自体が 32px 以上あるので広げない (隣と重ならないように) */
+.links a::after, .mail a::after, .tabs a::after, .langs a::after { inset: 0; }
+
 @media (max-width: 900px) {
-  .sec { grid-template-columns: 1fr; padding-bottom: 72px; }
-  .sec h2 { margin-bottom: 24px; }
+  .contact { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
-  :root { --gutter: 20px; }
+  :root { --gutter: 20px; --radius: 16px; }
   .bar { height: 56px; }
   .top nav { gap: 16px; }
-  .top nav .lang { padding-left: 16px; }
-  .hero { padding-top: 48px; padding-bottom: 48px; }
+  .top nav .lang { padding: 4px 12px; }
+  .hero { padding-top: 56px; padding-bottom: 64px; }
   .lead { margin-top: 20px; }
-  .sec { padding-top: 24px; padding-bottom: 56px; scroll-margin-top: 56px; }
-  .sec h2 { margin-bottom: 20px; }
-  .apps { grid-template-columns: 1fr; gap: 0; }
-  .app-head { flex-direction: row; align-items: center; }
-  .app + .app { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--line); }
-  .desc { margin-top: 16px; }
-  .facts th { width: 6.5em; padding-right: 16px; }
-  .c-row { grid-template-columns: 1fr; }
-  .c-row h3 { margin-bottom: 4px; }
-  .doc-page { padding-top: 24px; padding-bottom: 64px; }
-  .doc { padding-top: 28px; }
-  .doc h2, .doc h3 { margin-top: 32px; }
-  .index li { grid-template-columns: 1fr auto auto auto; gap: 16px; }
-  .doc .notice th, .doc .notice td { display: block; width: auto; padding-right: 0; }
-  .doc .notice th { padding-bottom: 0; border-bottom: 0; }
-  .doc .notice td { padding-top: 2px; }
-  .doc .notice tr:first-child td { border-top: 0; }
+  .sec { padding-top: 8px; padding-bottom: 72px; scroll-margin-top: 56px; }
+  .sec-title { margin-bottom: 24px; }
+  .apps, .contact { gap: 16px; }
+  .app, .c-row { padding: 24px 20px; }
+  .desc { margin-top: 20px; }
+  .facts th, .facts td { padding: 14px 16px; }
+  .facts th { width: 6.5em; }
+  .doc-page { padding-top: 16px; padding-bottom: 72px; }
+  /* スマホは紙を画面の幅いっぱいにして、本文の幅を減らさない */
+  .doc { margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); padding: 32px var(--gutter);
+    border-radius: 0; border-left: 0; border-right: 0; }
+  .doc h2, .doc h3 { margin-top: 36px; }
+  .index { padding: 4px 20px; }
+  /* 入口の一覧: 言語の名前を上に、ページへのリンクを下に並べる */
+  .index li { display: flex; flex-wrap: wrap; gap: 14px 24px; }
+  .index li .meta { flex-basis: 100%; }
+  .doc .notice th, .doc .notice td { display: block; width: auto; }
+  .doc .notice th { border-right: 0; padding-top: 10px; padding-bottom: 10px; }
+  .doc .notice tr + tr td { border-top: 0; }
+  .doc .notice td { padding-top: 12px; }
+  .to-top { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: 44px; height: 44px; }
+  .foot-in { padding-bottom: calc(48px + 60px + env(safe-area-inset-bottom)); }   /* ボタン (44px + 下 16px) の分。指摘 1 */
+}
+@media (max-width: 480px) {
+  /* 会社概要も、狭い幅では 項目 → 内容 を縦に (英語の住所がはみ出さないように) */
+  .facts th, .facts td { display: block; width: auto; }
+  .facts th { padding-top: 10px; padding-bottom: 10px; }
+  .facts tr + tr td { border-top: 0; }
+  .facts td { padding-top: 12px; }
 }
 @media (max-width: 360px) {
   .top nav a[href="#company"] { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .to-top { transition: none; }
 }

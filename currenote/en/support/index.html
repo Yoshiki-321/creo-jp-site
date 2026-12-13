@@ -39,7 +39,7 @@
 <p class="meta">A budget app that manages multiple currencies in one place</p>
 <h2>Contact</h2>
 <p>Please email us about bugs, requests, or questions. Please allow a few days for a reply, which is not guaranteed.</p>
-<p><a class="btn" href="mailto:currenote@creo-jp.com?subject=Currenote%20Support">currenote@creo-jp.com</a></p>
+<p><a class="solo btn" href="mailto:currenote@creo-jp.com?subject=Currenote%20Support"><span class="nb">currenote@creo-jp.com</span></a></p>
 <p>For bug reports, please include the following information so we can investigate:</p>
 <ul><li>The app version (More &gt; About in the App)</li><li>Your iOS version and device model</li><li>What happened and the steps to reproduce it (a screenshot helps)</li></ul>
 <p>Please do not include your budget data (such as transaction details) in the email.</p>
@@ -54,7 +54,7 @@
 <details><summary>How can I quickly enter things from a widget or Siri?</summary><p>Touch and hold the Home Screen, tap “+”, and add a Currenote widget; tapping it opens the entry screen (touch and hold the widget &gt; Edit Widget to choose Expense, Income, or Transfer). You can also open it from the Lock Screen, Control Center (iOS 18 or later), or by touching and holding the app icon. With Siri or Shortcuts, say “Record in Currenote” to log today’s transaction without opening the app.</p></details>
 <details><summary>What are tags and Travel Mode?</summary><p>Tags are a way to group transactions separately from categories (e.g. #TaiwanTrip2026). Add them in “Tags” on the entry screen, then see totals across currencies in More &gt; Tags (Pro). In More &gt; Travel Mode (Pro), set a trip name, currency, and dates; during the trip, the entry screen uses the destination currency and adds the tag automatically.</p></details>
 <details><summary>How do I attach a receipt photo?</summary><p>On the entry screen, use “Receipt” (Pro) to take a photo or choose one. The text is read on your device and the amount and date are filled in if they’re empty (nothing is sent outside). Photos are sent to your other devices with iCloud Sync, but aren’t included in backups (JSON).</p></details>
-<details><summary>What are budget alerts and carry-over?</summary><p>Turn on “Budget Alerts” (Pro) in More &gt; General &gt; Notifications to be notified when this month’s spending reaches 80% of a budget and when it goes over. In the Budget tab, tap the top-right button and choose “Carry Over” (Pro) to add last month’s leftover (or overspend) to the next month’s budget.</p></details>
+<details><summary>What are budget alerts and carry-over?</summary><p>Turn on “Budget Alerts” (Pro) in More &gt; General &gt; Notifications to be notified when this month’s spending reaches 80% of a budget and when it goes over. In a month with category budgets, the overall budget is their total, and only spending in those categories counts toward it. In the Budget tab, tap the top-right button and choose “Carry Over” (Pro) to add last month’s leftover (or overspend) to the next month’s budget.</p></details>
 <details><summary>How do I record advances, splits, and installments?</summary><p>Turn on “Advances &amp; Splits” (Pro) on the entry screen and enter your share and the other person’s name. Only your share counts as an expense, while your balance drops by the full amount paid. When they pay you back, tap “Mark as Collected” in More &gt; Advances &amp; Splits and the money is added to your balance (not counted as income). Choose a number under “Installments” (Pro) to record that many monthly expenses on the same day each month.</p></details>
 <details><summary>What if I delete something by mistake or want to enter the same transaction again?</summary><p>Right after deleting, tap “Undo” at the bottom of the screen (within about 6 seconds). To enter the same transaction again, swipe a transaction to the right and tap “Duplicate”, or use “Duplicate as New Entry” on its edit screen; it’s entered with today’s date. Save entries you use often to “Favorites” (Pro) and call them up from the buttons at the top of the entry screen.</p></details>
 <details><summary>What is the “Exchange Rate Effect” in Balance?</summary><p>In Reports &gt; Balance, when you view multiple currencies combined, each month’s change is split into “Income &amp; Spending” and “Exchange Rate Effect” (Pro). The exchange rate effect is the change in value of your foreign-currency balance at the start of the month, measured between the start-of-month and end-of-month rates.</p></details>
@@ -72,20 +72,24 @@
 <details><summary>Where is my data stored?</summary><p>Your budget data is stored on your device and, when sync is on, in your iCloud; it isn’t sent to the developer’s servers. Exchange rates are downloaded from the developer’s rate site and public exchange-rate sources, by year or by date. Your transactions, amounts, and the currencies you use aren’t sent. Reading text on receipts also happens on your device.</p></details>
 <h2>About exchange rates</h2>
 <p>The displayed exchange rates are daily reference rates for each transaction date. They differ from the rates of your bank or card issuer. Use them as a guide for managing your budget. For RUB from March 2, 2022, to March 1, 2024, the sources the App uses have no rate, so the App estimates it from a nearby day (shown as an estimate in the App).</p>
-<p>Exchange rates: Board of Governors of the Federal Reserve System (H.10). PHP, IDR, PLN, CZK, HUF, RON, TRY, ILS, and RUB (until March 1, 2022): European Central Bank reference rates via Frankfurter. VND, UAH, EGP, RUB (from March 2, 2024), and provisional values: fawazahmed0/currency-api (CC0). RUB from March 2, 2022, to March 1, 2024: no rate from these sources (estimated from a nearby day). AED and SAR: official US dollar pegs. Reference rates only.</p>
+<p class="doc-note">Exchange rates: Board of Governors of the Federal Reserve System (H.10). PHP, IDR, PLN, CZK, HUF, RON, TRY, ILS, and RUB (until March 1, 2022): European Central Bank reference rates via Frankfurter. VND, UAH, EGP, RUB (from March 2, 2024), and provisional values: fawazahmed0/currency-api (CC0). RUB from March 2, 2022, to March 1, 2024: no rate from these sources (estimated from a nearby day). AED and SAR: official US dollar pegs. Reference rates only.</p>
 <h2>Terms of Use</h2>
 <p>Apple's Standard End User License Agreement (Standard EULA) and our Terms of Use (Additional Terms) apply to the App.</p>
-<p><a href="../terms/">Open our Terms of Use (Additional Terms)</a></p>
-<p><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Open Apple's Standard EULA</a></p>
-<p><a href="../privacy/">Privacy Policy</a></p>
+<p><a href="../terms/" class="solo">Open our Terms of Use (Additional Terms)</a></p>
+<p><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" class="solo">Open Apple's Standard EULA</a></p>
+<p><a href="../privacy/" class="solo">Privacy Policy</a></p>
 <h2>Trademarks</h2>
 <p>Microsoft Excel is a trademark of Microsoft Corporation. Numbers, iCloud, and Siri are trademarks of Apple Inc. Other company and app names are trademarks or registered trademarks of their respective owners. Currenote and its operator, Creo Japan LLC, are not affiliated with or endorsed by the companies named. Files exported from other apps may no longer import correctly if those apps change their export format.</p>
   </article>
 </main>
-<footer class="wrap foot">
-  <p class="foot-links"><a href="../../../en/privacy/">Company Privacy Policy</a><a href="../../../en/tokushoho/">Notice Based on the Act on Specified Commercial Transactions</a></p>
-  <p><span class="copy">©</span> 2026 Creo Japan LLC</p>
-  <p class="font"><a href="../../../assets/OFL.txt">Headings set in Star.T (SIL Open Font License 1.1)</a></p>
+<a class="to-top" href="#" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="foot-links"><a href="../../../en/privacy/">Company Privacy Policy</a><a href="../../../en/tokushoho/">Notice Based on the Act on Specified Commercial Transactions</a></p>
+    <p><span class="copy">©</span> 2026 Creo Japan LLC</p>
+    <p class="font"><a href="../../../assets/OFL.txt" class="solo">Headings set in Star.T (SIL Open Font License 1.1)</a></p>
+  </div>
 </footer>
+<script src="../../../assets/site.js" defer></script>
 </body>
 </html>
