@@ -279,6 +279,8 @@ a.app-id::after { content: ""; position: absolute; inset: -4px -4px; }          
   /* スマホは紙を画面の幅いっぱいにして、本文の幅を減らさない */
   .doc { margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); padding: 32px var(--gutter);
     border-radius: 0; border-left: 0; border-right: 0; }
+  /* 紙がページの先頭のとき (会社のポリシー・特商法・404) は、上の帯の線のすぐ下から紙を始め、紙の上の線を消す。16px の隙間に線が 2 本並んで見えた (2026-12-23 代表の指摘) */
+  .doc-page > .doc:first-child { margin-top: -16px; border-top: 0; }
   .doc h2, .doc h3 { margin-top: 36px; }
   .index { padding: 4px 20px; }
   /* 入口の一覧: 言語の名前を上に、ページへのリンクを下に並べる */
